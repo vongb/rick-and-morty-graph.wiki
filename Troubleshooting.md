@@ -1,4 +1,4 @@
-# Troubleshooting 🔧
+# Let's fix all the things 🔧
 
 I will mention some important lines in the configuration that solved some of the problems I faced.
 
