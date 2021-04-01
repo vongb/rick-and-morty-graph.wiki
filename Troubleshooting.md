@@ -18,12 +18,7 @@ I had `es2015` as the value which causes the issue.
 
 // ...
 "compilerOptions": {
-  // ..
-  // Fix ✅:
   "module": "commonjs"
-  // Unfix ❌
-  // "module": "es2015"
-  // ...
 }
 ```
 
