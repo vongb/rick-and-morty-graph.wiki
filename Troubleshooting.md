@@ -1,6 +1,7 @@
-# Let's fix all the things 🔧
+# Let's 🔧
+![](https://memegenerator.net/img/instances/60705735.jpg)
 
-Some issues faced along the way
+or more realistically, some issues faced along the way
 
 ### ❗ Cannot use `import` outside of module
 
