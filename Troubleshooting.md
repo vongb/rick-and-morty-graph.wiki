@@ -1,14 +1,21 @@
 # Let's fix all the things 🔧
 
-I will mention some important lines in the configuration that solved some of the problems I faced.
+Some issues faced along the way
 
----
+### ❗ Cannot use `import` outside of module
 
-### ❗ Error:
+```json
+// tsconfig.json
 
-> Cannot use `import` outside of module.
+"compilerOptions": {
+  // ...
+  // Culprit ❌
+  "module": "es2015"
+  // ...
+}
+```
 
-### ✅ Fix:
+#### ✅ Fix:
 
 In the file `tsconfig.json`, add a `module` property with the `commonjs` value under `compilerOptions`.
 I had `es2015` as the value which causes the issue.
@@ -16,7 +23,6 @@ I had `es2015` as the value which causes the issue.
 ```json
 // tsconfig.json
 
-// ...
 "compilerOptions": {
   "module": "commonjs"
 }
@@ -26,4 +32,24 @@ I found some threads on Stackoverflow that says to add `"type": "module"` to `pa
 
 > Unknown file extension ".ts" for ....PATHNAME...
 
----
+### ❗ Nodemon hangs while starting server
+
+Caused by: Particularly the 'src/\*_/_' portion.
+
+> nodemon -e ts,js --exec 'ts-node' --watch 'src/\*_/_' | pino-pretty --colorize --timestampKey=\_timestamp
+
+A combination of `'src/**/*'` or `'src/*'` or just `src` had different results/issues.
+
+#### ✅ Fix:
+
+```json
+// nodemon.json
+
+{
+  "watch": ["src"],
+  "ext": "ts,json",
+  "exec": "ts-node ./src"
+}
+```
+
+I made a `nodemon.json` file instead and replaced the script for `yarn start` with just `nodemon`.
